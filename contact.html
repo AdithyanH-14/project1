@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact VehicleHub for dealer inquiries, partnerships, and support.">
+  <title>Contact | VehicleHub</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="hallo-world.html" aria-label="VehicleHub home">
+      <span class="brand-mark">VH</span>
+      <span>VehicleHub</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="hallo-world.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle>Light</button>
+  </header>
+
+  <main>
+    <section class="page-panel page-hero">
+      <p class="eyebrow">Contact</p>
+      <h1>Talk to VehicleHub.</h1>
+      <p>Use this page for dealer inquiries, media partnerships, data licensing, review requests, test drive support, and platform feedback.</p>
+    </section>
+
+    <section class="page-grid">
+      <form class="page-panel" data-newsletter>
+        <label>
+          Name
+          <input type="text" name="name" placeholder="Your name" required>
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </label>
+        <label>
+          Topic
+          <select name="topic">
+            <option>Vehicle research</option>
+            <option>Dealer partnership</option>
+            <option>Test drive booking</option>
+            <option>Data or API access</option>
+            <option>Support</option>
+          </select>
+        </label>
+        <label>
+          Message
+          <textarea name="message" placeholder="Tell us what you need..."></textarea>
+        </label>
+        <button class="button primary" type="submit">Send Message</button>
+      </form>
+
+      <aside class="page-panel">
+        <p class="eyebrow">Vehicle services</p>
+        <h2>What you can request</h2>
+        <p>Vehicle availability, dealer contact, brochure download, financing options, comparison help, recall alerts, service reminders, market trends, and ownership guidance.</p>
+        <div class="tag-cloud">
+          <span>Dealer Locator</span>
+          <span>Finance Options</span>
+          <span>Test Drive</span>
+          <span>Recall Alerts</span>
+          <span>API Access</span>
+          <span>News Desk</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>VehicleHub</span>
+    <span>We help people make smarter vehicle decisions.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

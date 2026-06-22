@@ -3,122 +3,190 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>hi how are you</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --ink: #f8f4ea;
-      --muted: #c9d4d6;
-      --teal: #18c6b7;
-      --coral: #ff7a59;
-      --night: #101820;
-      --plum: #3b2447;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      min-height: 100vh;
-      margin: 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      font-family: "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 20% 25%, rgba(24, 198, 183, 0.32), transparent 26rem),
-        radial-gradient(circle at 80% 70%, rgba(255, 122, 89, 0.28), transparent 28rem),
-        linear-gradient(135deg, var(--night), var(--plum));
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-      background-size: 52px 52px;
-      mask-image: radial-gradient(circle at center, black, transparent 72%);
-      pointer-events: none;
-    }
-
-    main {
-      width: min(88vw, 820px);
-      padding: clamp(2rem, 7vw, 5rem);
-      position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 8px;
-      background: rgba(16, 24, 32, 0.66);
-      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
-      backdrop-filter: blur(22px);
-      text-align: center;
-      animation: rise 900ms ease-out both;
-    }
-
-    .spark {
-      width: 68px;
-      aspect-ratio: 1;
-      margin: 0 auto 1.5rem;
-      border-radius: 50%;
-      background:
-        linear-gradient(135deg, var(--teal), var(--coral));
-      box-shadow:
-        0 0 38px rgba(24, 198, 183, 0.55),
-        inset 0 0 18px rgba(255, 255, 255, 0.28);
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(3.2rem, 13vw, 8.8rem);
-      line-height: 0.9;
-      letter-spacing: 0;
-      text-transform: uppercase;
-    }
-
-    p {
-      max-width: 34rem;
-      margin: 1.5rem auto 0;
-      color: var(--muted);
-      font-size: clamp(1rem, 2.4vw, 1.25rem);
-      line-height: 1.7;
-    }
-
-    .accent {
-      display: inline-block;
-      margin-top: 2rem;
-      padding: 0.8rem 1rem;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 999px;
-      color: var(--night);
-      background: linear-gradient(90deg, var(--teal), #ffd166, var(--coral));
-      font-size: 0.84rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(28px) scale(0.98);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-  </style>
+  <meta name="description" content="VehicleHub is a modern vehicle information website for cars, SUVs, trucks, EVs, motorcycles, buses, and more.">
+  <meta name="theme-color" content="#0f172a">
+  <title>VehicleHub | Modern Vehicle Information</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="site-header">
+    <a class="brand" href="hallo-world.html" aria-label="VehicleHub home">
+      <span class="brand-mark">VH</span>
+      <span>VehicleHub</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="hallo-world.html" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle>Light</button>
+  </header>
+
   <main>
-    <div class="spark" aria-hidden="true"></div>
-    <h1>Hallo World</h1>
-    <p>A tiny page with a little glow, a little glass, and enough style to make the first file feel like an entrance.</p>
-    <div class="accent">Freshly minted HTML</div>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Premium automotive intelligence</p>
+        <h1>Find, compare, and understand every vehicle in one hub.</h1>
+        <p>Browse cars, SUVs, trucks, motorcycles, EVs, buses, vans, and commercial vehicles with detailed specs, reviews, tools, and buying insights.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#vehicles">Explore Vehicles</a>
+          <a class="button ghost" href="#compare">Compare Models</a>
+        </div>
+      </div>
+      <div class="hero-media" aria-label="Featured vehicle showcase">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80" alt="Black sports car on a road">
+        <div class="hero-stat">
+          <strong>120+</strong>
+          <span>vehicle data points</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-panel" aria-label="Vehicle search">
+      <div>
+        <label for="vehicle-search">Instant search</label>
+        <input id="vehicle-search" type="search" list="vehicle-suggestions" placeholder="Search by name, brand, fuel, country, price..." autocomplete="off">
+        <datalist id="vehicle-suggestions"></datalist>
+      </div>
+      <div>
+        <label for="category-filter">Category</label>
+        <select id="category-filter">
+          <option value="all">All categories</option>
+          <option value="Car">Cars</option>
+          <option value="SUV">SUVs</option>
+          <option value="Truck">Trucks</option>
+          <option value="EV">Electric Vehicles</option>
+          <option value="Motorcycle">Motorcycles</option>
+          <option value="Bus">Buses</option>
+        </select>
+      </div>
+      <div>
+        <label for="fuel-filter">Fuel</label>
+        <select id="fuel-filter">
+          <option value="all">All fuel types</option>
+          <option value="Petrol">Petrol</option>
+          <option value="Diesel">Diesel</option>
+          <option value="Electric">Electric</option>
+          <option value="Hybrid">Hybrid</option>
+        </select>
+      </div>
+      <div class="search-actions">
+        <button class="button primary" type="button" data-run-search>Search</button>
+        <button class="button ghost" type="button" data-clear-search>Reset</button>
+        <button class="button ghost" type="button" data-voice-search>Voice</button>
+      </div>
+      <p class="search-status" id="search-status" aria-live="polite"></p>
+      <div class="search-results-preview" id="search-results-preview" aria-label="Search results preview"></div>
+    </section>
+
+    <section class="section" id="vehicles">
+      <div class="section-heading">
+        <p class="eyebrow">Featured vehicles</p>
+        <h2 id="vehicle-section-title">Explore detailed vehicle profiles</h2>
+        <p id="vehicle-section-copy">Each card includes price, fuel type, performance, rating, and a detailed specification view.</p>
+      </div>
+      <div class="vehicle-grid" id="vehicle-grid"></div>
+    </section>
+
+    <section class="section split" id="compare">
+      <div class="section-heading">
+        <p class="eyebrow">Compare up to 4</p>
+        <h2>Side-by-side buying clarity</h2>
+        <p>Select vehicles from the cards above to compare price, power, mileage, fuel type, safety, warranty, and ratings.</p>
+      </div>
+      <div class="compare-box">
+        <div id="compare-list" class="compare-list">No vehicles selected yet.</div>
+        <button class="button ghost" type="button" data-clear-compare>Clear Compare</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <p class="eyebrow">Categories and brands</p>
+        <h2>Browse the whole automotive map</h2>
+      </div>
+      <div class="tag-cloud">
+        <span>Cars</span><span>SUVs</span><span>Trucks</span><span>Pickup Trucks</span><span>Vans</span><span>Motorcycles</span><span>Electric Vehicles</span><span>Hybrid Vehicles</span><span>Luxury Cars</span><span>Sports Cars</span><span>Hatchbacks</span><span>Sedans</span><span>Buses</span><span>Commercial Vehicles</span>
+      </div>
+      <div class="brand-strip" aria-label="Popular brands">
+        <span>Toyota</span><span>Honda</span><span>BMW</span><span>Mercedes-Benz</span><span>Audi</span><span>Ford</span><span>Hyundai</span><span>Kia</span><span>Nissan</span><span>Tesla</span><span>Tata</span><span>Mahindra</span><span>Volvo</span><span>Porsche</span><span>Jeep</span><span>Lexus</span>
+      </div>
+    </section>
+
+    <section class="section feature-lanes">
+      <article>
+        <p class="eyebrow">AI recommendation</p>
+        <h3>Smart buyer guide</h3>
+        <p>Tell VehicleHub your budget, seating needs, fuel preference, and driving style to get a shortlist with pros, cons, and ownership tips.</p>
+      </article>
+      <article>
+        <p class="eyebrow">Tools</p>
+        <h3>Cost calculators</h3>
+        <p>Plan EMI, insurance, fuel cost, maintenance, road tax, resale value, and ownership cost before you visit a dealer.</p>
+      </article>
+      <article>
+        <p class="eyebrow">News</p>
+        <h3>Auto industry pulse</h3>
+        <p>Track EV launches, upcoming models, recalls, auto shows, reviews, market trends, and price drops.</p>
+      </article>
+    </section>
+
+    <section class="section details-band">
+      <div>
+        <p class="eyebrow">Upcoming vehicles</p>
+        <h2>What is coming next</h2>
+        <p>Watchlists, launch timelines, dealer availability, test drive booking, and notifications are planned into the VehicleHub experience.</p>
+      </div>
+      <ul>
+        <li>Tesla Model 2 concept tracker</li>
+        <li>Toyota next-gen Fortuner brief</li>
+        <li>Mahindra electric SUV range preview</li>
+        <li>BMW Neue Klasse EV updates</li>
+      </ul>
+    </section>
+
+    <section class="section faq">
+      <div class="section-heading">
+        <p class="eyebrow">FAQ</p>
+        <h2>Quick answers</h2>
+      </div>
+      <details>
+        <summary>Can I compare vehicles?</summary>
+        <p>Yes. Use the Compare buttons on vehicle cards to build a side-by-side list of up to four models.</p>
+      </details>
+      <details>
+        <summary>Does VehicleHub include EV data?</summary>
+        <p>Yes. EV profiles can show battery capacity, charging time, range, performance, and ownership notes.</p>
+      </details>
+      <details>
+        <summary>Is this production ready?</summary>
+        <p>This is a polished static prototype. A full production build would use React or Next.js, a database, authentication, admin tools, and real vehicle APIs.</p>
+      </details>
+    </section>
+
+    <section class="newsletter">
+      <div>
+        <p class="eyebrow">Newsletter</p>
+        <h2>Get the weekly vehicle brief</h2>
+      </div>
+      <form data-newsletter>
+        <input type="email" placeholder="you@example.com" aria-label="Email address" required>
+        <button class="button primary" type="submit">Subscribe</button>
+      </form>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <span>VehicleHub</span>
+    <span>Vehicle specs, reviews, comparisons, tools, news, and buying guidance.</span>
+  </footer>
+
+  <dialog id="vehicle-dialog">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Close details">Close</button>
+    <div id="vehicle-details"></div>
+  </dialog>
+
+  <script src="app.js"></script>
 </body>
 </html>

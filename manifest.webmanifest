@@ -1,0 +1,9 @@
+{
+  "name": "VehicleHub",
+  "short_name": "VehicleHub",
+  "description": "Modern vehicle information, comparison, news, and buying tools.",
+  "start_url": "hallo-world.html",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0f172a"
+}
