@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hallo World</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f8f4ea;
+      --muted: #c9d4d6;
+      --teal: #18c6b7;
+      --coral: #ff7a59;
+      --night: #101820;
+      --plum: #3b2447;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(24, 198, 183, 0.32), transparent 26rem),
+        radial-gradient(circle at 80% 70%, rgba(255, 122, 89, 0.28), transparent 28rem),
+        linear-gradient(135deg, var(--night), var(--plum));
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(circle at center, black, transparent 72%);
+      pointer-events: none;
+    }
+
+    main {
+      width: min(88vw, 820px);
+      padding: clamp(2rem, 7vw, 5rem);
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      background: rgba(16, 24, 32, 0.66);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(22px);
+      text-align: center;
+      animation: rise 900ms ease-out both;
+    }
+
+    .spark {
+      width: 68px;
+      aspect-ratio: 1;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background:
+        linear-gradient(135deg, var(--teal), var(--coral));
+      box-shadow:
+        0 0 38px rgba(24, 198, 183, 0.55),
+        inset 0 0 18px rgba(255, 255, 255, 0.28);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.2rem, 13vw, 8.8rem);
+      line-height: 0.9;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    p {
+      max-width: 34rem;
+      margin: 1.5rem auto 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.4vw, 1.25rem);
+      line-height: 1.7;
+    }
+
+    .accent {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+      color: var(--night);
+      background: linear-gradient(90deg, var(--teal), #ffd166, var(--coral));
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="spark" aria-hidden="true"></div>
+    <h1>Hallo World</h1>
+    <p>A tiny page with a little glow, a little glass, and enough style to make the first file feel like an entrance.</p>
+    <div class="accent">Freshly minted HTML</div>
+  </main>
+</body>
+</html>
